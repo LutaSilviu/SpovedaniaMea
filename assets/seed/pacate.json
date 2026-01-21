@@ -1,0 +1,106 @@
+[
+  {
+    "categorie": 1,
+    "pacate": [
+      "N-am iubit pe Dumnezeu mai presus de toate",
+      "Am uitat de Dumnezeu în vreme de bucurie sau necaz",
+      "Am avut îndoieli în credință, în Rai și în Iad",
+      "Am hulit sau batjocorit numele lui Dumnezeu, al Maicii Domnului sau al sfinților",
+      "Am spus glume sau vorbe sfinte în batjocură",
+      "M-am rușinat de credința mea sau de semnul Sfintei Cruci",
+      "Am vorbit împotriva Bisericii Ortodoxe sau am zis că toate religiile sunt la fel",
+      "Am mers la vrăjitori, ghicitori, descântători sau am crezut în superstiții",
+      "Am disprețuit Sfintele Taine sau le-am primit cu nevrednicie",
+      "N-am mulțumit lui Dumnezeu pentru binefaceri",
+      "Am deznădăjduit sau am dorit moartea din necaz"
+    ]
+  },
+  {
+    "categorie": 2,
+    "pacate": [
+      "N-am mers regulat la Biserică și la Sfintele Slujbe",
+      "Am ajuns târziu sau am ieșit prea devreme din Biserică",
+      "Am stat necuviincios sau am vorbit fără evlavie",
+      "N-am sfințit Duminicile și Sărbătorile",
+      "N-am ținut posturile rânduite sau le-am ținut formal",
+      "Am făcut neorânduieli la slujbe sau evenimente bisericești",
+      "N-am adus darurile rânduite la Biserică",
+      "Am batjocorit lucruri sfinte",
+      "Am judecat sau vorbit de rău slujitorii Bisericii"
+    ]
+  },
+  {
+    "categorie": 3,
+    "pacate": [
+      "N-am ascultat de părinți sau de cei rânduiți",
+      "Am jignit, lovit sau judecat pe alții",
+      "Am urât sau am dorit răul altuia",
+      "N-am iertat și n-am cerut iertare",
+      "Am fost mândru, invidios sau pizmaș",
+      "Am clevetit și am semănat vrajbă",
+      "Am furat, am înșelat sau am ascuns lucruri străine",
+      "Am fost zgârcit și nemilostiv",
+      "Am profitat de alții sau am fost nedrept",
+      "Am făcut rău animalelor din cruzime"
+    ]
+  },
+  {
+    "categorie": 4,
+    "pacate": [
+      "Am trăit în necurăție trupească",
+      "Am întreținut gânduri sau pofte necurate",
+      "Am căutat prilej de păcat",
+      "Am săvârșit avort sau m-am ferit de nașterea de prunci",
+      "Am mâncat, băut sau fumat peste măsură",
+      "Am fost leneș, risipitor sau iubitor de confort",
+      "M-am iubit pe mine mai mult decât pe Dumnezeu",
+      "M-am mândrit cu faptele mele",
+      "M-am pierdut în patimi"
+    ]
+  },
+  {
+    "categorie": 5,
+    "pacate": [
+      "N-am cinstit și ajutat părinții",
+      "N-am crescut copiii în frica lui Dumnezeu",
+      "N-am fost credincios în căsătorie",
+      "Am certat sau disprețuit familia",
+      "Am divorțat fără motiv duhovnicesc",
+      "Am făcut sau am îndemnat la avort",
+      "M-am ferit de nașterea de prunci"
+    ]
+  },
+  {
+    "categorie": 6,
+    "pacate": [
+      "Am vorbit urât sau am blestemat",
+      "Am mințit sau am fost fățarnic",
+      "Am râs de lucruri sfinte",
+      "Am judecat gândurile altora",
+      "Am privit sau ascultat lucruri spurcate",
+      "Am tulburat pe alții prin cuvânt"
+    ]
+  },
+  {
+    "categorie": 7,
+    "pacate": [
+      "N-am făcut rugăciune zilnică",
+      "N-am citit Scriptura",
+      "M-am rugat fără atenție",
+      "N-am împlinit canonul",
+      "M-am spovedit rar sau formal",
+      "M-am împărtășit fără pregătire",
+      "Am amânat pocăința"
+    ]
+  },
+  {
+    "categorie": 8,
+    "pacate": [
+      "M-am gândit să păcătuiesc",
+      "Am invidiat și am dorit ce e al altuia",
+      "Am avut mândrie și slavă deșartă",
+      "Am deznădăjduit de mântuire",
+      "Mi-am pierdut nădejdea în mila lui Dumnezeu"
+    ]
+  }
+]
