@@ -1,13 +1,13 @@
 import 'package:hive/hive.dart';
 
-part 'pacat.g.dart';
+part 'sin.g.dart';
 
 @HiveType(typeId: 0)
-class Pacat extends HiveObject {
-  Pacat({
+class Sin extends HiveObject {
+  Sin({
     required this.id,
-    required this.nume,
-    required this.categorie,
+    required this.name,
+    required this.category,
     this.custom = false,
   });
 
@@ -15,19 +15,19 @@ class Pacat extends HiveObject {
   String id;
 
   @HiveField(1)
-  String nume;
+  String name;
 
   @HiveField(2)
-  int categorie;
+  int category;
 
   @HiveField(3)
   bool custom; // true = adaugat de utilizator
 
-  factory Pacat.fromJson(Map<String, dynamic> json) {
-    return Pacat(
+  factory Sin.fromJson(Map<String, dynamic> json) {
+    return Sin(
       id: json['id'],
-      nume: json['nume'],
-      categorie: json['categorie'],
+      name: json['name'],
+      category: json['category'],
       custom: json['custom'] ?? false,
     );
   }

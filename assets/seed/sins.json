@@ -1,7 +1,7 @@
 [
   {
-    "categorie": 1,
-    "pacate": [
+    "category": 0,
+    "sins": [
       "N-am iubit pe Dumnezeu mai presus de toate",
       "Am uitat de Dumnezeu în vreme de bucurie sau necaz",
       "Am avut îndoieli în credință, în Rai și în Iad",
@@ -16,8 +16,8 @@
     ]
   },
   {
-    "categorie": 2,
-    "pacate": [
+    "category": 1,
+    "sins": [
       "N-am mers regulat la Biserică și la Sfintele Slujbe",
       "Am ajuns târziu sau am ieșit prea devreme din Biserică",
       "Am stat necuviincios sau am vorbit fără evlavie",
@@ -30,8 +30,8 @@
     ]
   },
   {
-    "categorie": 3,
-    "pacate": [
+    "category": 2,
+    "sins": [
       "N-am ascultat de părinți sau de cei rânduiți",
       "Am jignit, lovit sau judecat pe alții",
       "Am urât sau am dorit răul altuia",
@@ -45,8 +45,8 @@
     ]
   },
   {
-    "categorie": 4,
-    "pacate": [
+    "category": 3,
+    "sins": [
       "Am trăit în necurăție trupească",
       "Am întreținut gânduri sau pofte necurate",
       "Am căutat prilej de păcat",
@@ -59,8 +59,8 @@
     ]
   },
   {
-    "categorie": 5,
-    "pacate": [
+    "category": 4,
+    "sins": [
       "N-am cinstit și ajutat părinții",
       "N-am crescut copiii în frica lui Dumnezeu",
       "N-am fost credincios în căsătorie",
@@ -71,8 +71,8 @@
     ]
   },
   {
-    "categorie": 6,
-    "pacate": [
+    "category": 5,
+    "sins": [
       "Am vorbit urât sau am blestemat",
       "Am mințit sau am fost fățarnic",
       "Am râs de lucruri sfinte",
@@ -82,8 +82,8 @@
     ]
   },
   {
-    "categorie": 7,
-    "pacate": [
+    "category": 6,
+    "sins": [
       "N-am făcut rugăciune zilnică",
       "N-am citit Scriptura",
       "M-am rugat fără atenție",
@@ -94,8 +94,8 @@
     ]
   },
   {
-    "categorie": 8,
-    "pacate": [
+    "category": 7,
+    "sins": [
       "M-am gândit să păcătuiesc",
       "Am invidiat și am dorit ce e al altuia",
       "Am avut mândrie și slavă deșartă",

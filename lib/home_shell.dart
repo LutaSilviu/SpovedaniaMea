@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:health_example/components/app_drawer.dart';
 import 'package:health_example/consts/app_consts.dart';
 import 'package:health_example/presentation/calendar_page.dart';
-import 'package:health_example/presentation/conffesion_page.dart';
+import 'package:health_example/presentation/confesion_page.dart';
 import 'package:health_example/presentation/home_page.dart';
 import 'package:health_example/presentation/statistics_page.dart';
 import 'package:health_example/theme/app_colors.dart';
@@ -20,7 +20,7 @@ class _HomeShellState extends State<HomeShell> {
   final List<Widget> _pages = const [
     HomePage(),
     CalendarPage(),
-    ConffesionPage(),
+    ConfessionPage(),
     StatisticsPage(),
   ];
 

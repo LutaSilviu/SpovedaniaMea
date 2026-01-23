@@ -1,10 +1,10 @@
 import 'package:flutter/material.dart';
-import 'package:health_example/models/pacat.dart';
-import 'package:health_example/models/pacat_zi.dart';
-import 'package:health_example/models/spovedanie.dart';
+import 'package:health_example/models/confession.dart';
+import 'package:health_example/models/sin.dart';
+import 'package:health_example/models/daily_sin.dart';
 import 'package:health_example/home_shell.dart';
-import 'package:health_example/providers/pacate_provider.dart';
-import 'package:health_example/service/pacat_service.dart';
+import 'package:health_example/providers/sin_library_provider.dart';
+import 'package:health_example/service/sin_service.dart';
 import 'package:health_example/theme/theme_data.dart';
 import 'package:hive_flutter/hive_flutter.dart';
 import 'package:provider/provider.dart';
@@ -13,27 +13,27 @@ void main() async {
   WidgetsFlutterBinding.ensureInitialized();
   await Hive.initFlutter();
 
-  Hive.registerAdapter(PacatAdapter());
-  Hive.registerAdapter(PacatZiAdapter());
-  Hive.registerAdapter(SpovedanieAdapter());
+  Hive.registerAdapter(SinAdapter());
+  Hive.registerAdapter(DailySinAdapter());
+  Hive.registerAdapter(ConfessionAdapter());
 
-  await Hive.openBox<Pacat>('pacate_box');
-  await Hive.openBox<PacatZi>('pacate_zi_box');
-  await Hive.openBox<Spovedanie>('spovedanii_box');
+  await Hive.openBox<Sin>('sin_box');
+  await Hive.openBox<DailySin>('daily_sins_box');
+  await Hive.openBox<Confession>('confessions_box');
 
-  final pacateService = PacatService();
-  await pacateService.clearAllPacate();
-  await pacateService.seedPacateFromAssetsIfEmpty();
+  final sinsService = SinService();
+  await sinsService.clearAllSins();
+  await sinsService.seedSinsFromAssetsIfEmpty();
 
   runApp(
     MultiProvider(
       providers: [
-        Provider<PacatService>(
-          create: (_) => PacatService(),
+        Provider<SinService>(
+          create: (_) => SinService(),
         ),
-        ChangeNotifierProvider<PacateProvider>(
+        ChangeNotifierProvider<SinLibraryProvider>(
           create: (context) =>
-              PacateProvider(context.read<PacatService>())..fetchPacate(),
+              SinLibraryProvider(context.read<SinService>())..fetchSins(),
         ),
       ],
       child: const MyApp(),

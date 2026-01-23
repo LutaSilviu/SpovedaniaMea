@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:health_example/components/primary_button.dart';
 import 'package:health_example/consts/enums.dart';
+import 'package:health_example/providers/sin_library_provider.dart';
+import 'package:provider/provider.dart';
 
 class AddSinPage extends StatefulWidget {
   const AddSinPage({super.key});
@@ -107,10 +109,10 @@ class _AddSinPageState extends State<AddSinPage> {
       return;
     }
 
-    // TODO:
-    // - save in Hive
-    // - mark as custom
-    // - pop page
+    context.read<SinLibraryProvider>().addSin(
+          _nameController.text.trim(),
+          _selectedCategory,
+        );
 
     Navigator.pop(context);
   }

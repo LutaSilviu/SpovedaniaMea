@@ -3,8 +3,8 @@ import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 import 'package:health_example/components/primary_button.dart';
 import 'package:health_example/theme/app_colors.dart';
 
-class ConffesionPage extends StatelessWidget {
-  const ConffesionPage({super.key});
+class ConfessionPage extends StatelessWidget {
+  const ConfessionPage({super.key});
 
   @override
   Widget build(BuildContext context) {

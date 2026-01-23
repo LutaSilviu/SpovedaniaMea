@@ -1,39 +1,39 @@
 // GENERATED CODE - DO NOT MODIFY BY HAND
 
-part of 'pacat.dart';
+part of 'sin.dart';
 
 // **************************************************************************
 // TypeAdapterGenerator
 // **************************************************************************
 
-class PacatAdapter extends TypeAdapter<Pacat> {
+class SinAdapter extends TypeAdapter<Sin> {
   @override
   final int typeId = 0;
 
   @override
-  Pacat read(BinaryReader reader) {
+  Sin read(BinaryReader reader) {
     final numOfFields = reader.readByte();
     final fields = <int, dynamic>{
       for (int i = 0; i < numOfFields; i++) reader.readByte(): reader.read(),
     };
-    return Pacat(
+    return Sin(
       id: fields[0] as String,
-      nume: fields[1] as String,
-      categorie: fields[2] as int,
+      name: fields[1] as String,
+      category: fields[2] as int,
       custom: fields[3] as bool,
     );
   }
 
   @override
-  void write(BinaryWriter writer, Pacat obj) {
+  void write(BinaryWriter writer, Sin obj) {
     writer
       ..writeByte(4)
       ..writeByte(0)
       ..write(obj.id)
       ..writeByte(1)
-      ..write(obj.nume)
+      ..write(obj.name)
       ..writeByte(2)
-      ..write(obj.categorie)
+      ..write(obj.category)
       ..writeByte(3)
       ..write(obj.custom);
   }
@@ -44,7 +44,7 @@ class PacatAdapter extends TypeAdapter<Pacat> {
   @override
   bool operator ==(Object other) =>
       identical(this, other) ||
-      other is PacatAdapter &&
+      other is SinAdapter &&
           runtimeType == other.runtimeType &&
           typeId == other.typeId;
 }

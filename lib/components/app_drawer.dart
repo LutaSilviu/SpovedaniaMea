@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:health_example/consts/app_consts.dart';
 import 'package:health_example/presentation/sin_library_page.dart';
 
 class AppDrawer extends StatelessWidget {
@@ -35,7 +36,7 @@ class AppDrawer extends StatelessWidget {
 
             _DrawerItem(
               icon: Icons.book_outlined,
-              title: 'Librărie păcate',
+              title: AppConsts.sinLibraryTitle,
               onTap: () {
                 Navigator.pop(context);
                 // TODO: navigate

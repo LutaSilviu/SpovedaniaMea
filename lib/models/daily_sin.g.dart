@@ -1,38 +1,38 @@
 // GENERATED CODE - DO NOT MODIFY BY HAND
 
-part of 'pacat_zi.dart';
+part of 'daily_sin.dart';
 
 // **************************************************************************
 // TypeAdapterGenerator
 // **************************************************************************
 
-class PacatZiAdapter extends TypeAdapter<PacatZi> {
+class DailySinAdapter extends TypeAdapter<DailySin> {
   @override
   final int typeId = 1;
 
   @override
-  PacatZi read(BinaryReader reader) {
+  DailySin read(BinaryReader reader) {
     final numOfFields = reader.readByte();
     final fields = <int, dynamic>{
       for (int i = 0; i < numOfFields; i++) reader.readByte(): reader.read(),
     };
-    return PacatZi(
-      pacatId: fields[0] as String,
-      data: fields[1] as DateTime,
-      spovedit: fields[2] as bool,
+    return DailySin(
+      sinId: fields[0] as String,
+      date: fields[1] as DateTime,
+      confessed: fields[2] as bool,
     );
   }
 
   @override
-  void write(BinaryWriter writer, PacatZi obj) {
+  void write(BinaryWriter writer, DailySin obj) {
     writer
       ..writeByte(3)
       ..writeByte(0)
-      ..write(obj.pacatId)
+      ..write(obj.sinId)
       ..writeByte(1)
-      ..write(obj.data)
+      ..write(obj.date)
       ..writeByte(2)
-      ..write(obj.spovedit);
+      ..write(obj.confessed);
   }
 
   @override
@@ -41,7 +41,7 @@ class PacatZiAdapter extends TypeAdapter<PacatZi> {
   @override
   bool operator ==(Object other) =>
       identical(this, other) ||
-      other is PacatZiAdapter &&
+      other is DailySinAdapter &&
           runtimeType == other.runtimeType &&
           typeId == other.typeId;
 }
