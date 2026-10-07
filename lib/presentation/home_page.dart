@@ -3,18 +3,22 @@ import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 import 'package:health_example/components/add_sin_dialog.dart';
 import 'package:health_example/components/app_card.dart';
 import 'package:health_example/components/primary_button.dart';
+import 'package:health_example/providers/sin_calendar_provider.dart';
 import 'package:health_example/theme/app_colors.dart';
+import 'package:provider/provider.dart';
 
 class HomePage extends StatelessWidget {
   const HomePage({super.key});
 
   void showAddPacatDialog(BuildContext context, {DateTime? selectedDate}) {
     showModalBottomSheet(
-      context: context,
-      isScrollControlled: true,
-      backgroundColor: Colors.transparent,
-      builder: (_) => AddPacatBottomSheet(selectedDate: selectedDate),
-    );
+        context: context,
+        isScrollControlled: true,
+        backgroundColor: Colors.transparent,
+        builder: (context) {
+          context.read<SinCalendarProvider>().loadSins();
+          return AddPacatBottomSheet(selectedDate: selectedDate);
+        });
   }
 
   @override

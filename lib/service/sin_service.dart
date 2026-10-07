@@ -76,4 +76,13 @@ class SinService {
     final key = sinsBox.keys.firstWhere((k) => sinsBox.get(k)!.id == sin.id);
     await sinsBox.delete(key);
   }
+
+  Future<Sin> getSinById(String sinId) async {
+    try {
+      final sin = sinsBox.values.firstWhere((sin) => sin.id == sinId);
+      return sin;
+    } catch (e) {
+      throw Exception('Sin with id $sinId not found');
+    }
+  }
 }

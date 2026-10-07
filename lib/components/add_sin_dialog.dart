@@ -1,7 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:health_example/components/primary_button.dart';
 import 'package:health_example/consts/enums.dart';
+import 'package:health_example/models/sin.dart';
+import 'package:health_example/providers/sin_calendar_provider.dart';
 import 'package:health_example/theme/app_colors.dart';
+import 'package:provider/provider.dart';
 
 class AddPacatBottomSheet extends StatelessWidget {
   const AddPacatBottomSheet({super.key, this.selectedDate});
@@ -27,13 +30,22 @@ class AddPacatBottomSheet extends StatelessWidget {
               _Header(),
               const Divider(height: 1),
               Expanded(
-                child: ListView.builder(
-                  controller: scrollController,
-                  padding: const EdgeInsets.all(16),
-                  itemCount: SinCategory.values.length,
-                  itemBuilder: (context, index) => _CategorySection(
-                    title: SinCategory.values[index].label,
-                    icon: SinCategory.values[index].icon,
+                child: Consumer<SinCalendarProvider>(
+                  builder: (context, provider, child) => ListView.builder(
+                    controller: scrollController,
+                    padding: const EdgeInsets.all(16),
+                    itemCount: SinCategory.values.length,
+                    itemBuilder: (context, index) => _CategorySection(
+                      title: SinCategory.values[index].label,
+                      icon: SinCategory.values[index].icon,
+                      sins: provider.selectedSins
+                          .where(
+                            (sin) =>
+                                sin.keys.first.category ==
+                                SinCategory.values[index].index,
+                          )
+                          .toList(),
+                    ),
                   ),
                 ),
               ),
@@ -41,7 +53,13 @@ class AddPacatBottomSheet extends StatelessWidget {
                 padding: const EdgeInsets.all(16),
                 child: PrimaryButton(
                   text: 'Adaugă păcatele selectate',
-                  onPressed: () => Navigator.pop(context),
+                  onPressed: () {
+                    context
+                        .read<SinCalendarProvider>()
+                        .addSelectedSinsForDate();
+
+                    Navigator.of(context).pop();
+                  },
                 ),
               ),
             ],
@@ -83,10 +101,12 @@ class _Header extends StatelessWidget {
 class _CategorySection extends StatelessWidget {
   final String title;
   final IconData icon;
+  final List<Map<Sin, bool>> sins;
 
   const _CategorySection({
     required this.title,
     required this.icon,
+    required this.sins,
   });
 
   @override
@@ -94,14 +114,21 @@ class _CategorySection extends StatelessWidget {
     return ExpansionTile(
       leading: Icon(icon, color: AppColors.primary),
       title: Text(title),
-      children: List.generate(
-        3,
-        (index) => CheckboxListTile(
-          value: false, // TODO: state
-          onChanged: (_) {},
-          title: Text('Păcat exemplu ${index + 1}'),
-        ),
-      ),
+      children: sins
+          .map(
+            (sin) => ListTile(
+              title: Text(sin.keys.first.name),
+              trailing: Checkbox(
+                value: sin.values.first,
+                onChanged: (value) {
+                  context
+                      .read<SinCalendarProvider>()
+                      .toggleSinSelection(sin.keys.first);
+                },
+              ),
+            ),
+          )
+          .toList(),
     );
   }
 }

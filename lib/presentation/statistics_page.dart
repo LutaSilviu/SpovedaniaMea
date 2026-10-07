@@ -3,6 +3,8 @@ import 'package:health_example/backgrounds/dirt_background.dart';
 import 'package:health_example/components/app_card.dart';
 import 'package:health_example/components/sin_frequency_chart.dart';
 import 'package:health_example/consts/enums.dart';
+import 'package:health_example/providers/statistics_provider.dart';
+import 'package:provider/provider.dart';
 
 class StatisticsPage extends StatefulWidget {
   const StatisticsPage({super.key});
@@ -24,65 +26,72 @@ class _StatisticsPageState extends State<StatisticsPage> {
           BackgroundDirt(),
           Padding(
             padding: const EdgeInsets.all(20),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Row(
-                  children: [
-                    Expanded(
-                      //TODO: take all the sins in library
-                      child: _Selector(
-                        listOfItems: SinCategory.values
-                            .map(
-                              (c) => DropdownMenuItem(
-                                value: c,
-                                child: Text(
-                                  c.label,
-                                  overflow: TextOverflow.ellipsis,
-                                  softWrap: true,
+            child: Consumer<StatisticsProvider>(
+              builder: (context, provider, child) => Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Row(
+                    children: [
+                      Expanded(
+                        child: _Selector(
+                          listOfItems: provider.sinCatalog
+                              .map(
+                                (sin) => DropdownMenuItem(
+                                  value: sin,
+                                  child: Text(
+                                    sin.name,
+                                    overflow: TextOverflow.ellipsis,
+                                    softWrap: true,
+                                  ),
                                 ),
-                              ),
-                            )
-                            .toList(),
-                        onChanged: (p1) {
-                          selectedCategory = p1;
-                          setState(() {});
-                        },
-                        value: selectedCategory,
+                              )
+                              .toList(),
+                          onChanged: (p1) async {
+                            await provider.setSelectedSin(p1);
+                          },
+                          value: provider.selectedSin,
+                        ),
                       ),
-                    ),
-                    Expanded(
-                      child: _Selector(
-                        listOfItems: StatsInterval.values
-                            .map(
-                              (tf) => DropdownMenuItem(
-                                value: tf,
-                                child: Text(
-                                  tf.label,
-                                  overflow: TextOverflow.ellipsis,
-                                  softWrap: true,
+                      Expanded(
+                        child: _Selector(
+                          listOfItems: StatsInterval.values
+                              .map(
+                                (tf) => DropdownMenuItem(
+                                  value: tf,
+                                  child: Text(
+                                    tf.label,
+                                    overflow: TextOverflow.ellipsis,
+                                    softWrap: true,
+                                  ),
                                 ),
-                              ),
-                            )
-                            .toList(),
-                        onChanged: (p1) {
-                          selectedInterval = p1;
-                          setState(() {});
-                        },
-                        value: selectedInterval,
+                              )
+                              .toList(),
+                          onChanged: (p1) async {
+                            await provider.setNumberOfDays(p1);
+                          },
+                          value: provider.number_of_days,
+                        ),
                       ),
-                    ),
-                  ],
-                ),
-                const SizedBox(height: 24),
-                Text(
-                  'Frecvența păcatului selectat',
-                  style: Theme.of(context).textTheme.titleMedium,
-                ),
-                const SizedBox(height: 12),
-                SinFrequencyChart(interval: selectedInterval),
-                _StatCard(),
-              ],
+                    ],
+                  ),
+                  const SizedBox(height: 24),
+                  Text(
+                    'Frecvența păcatului selectat',
+                    style: Theme.of(context).textTheme.titleMedium,
+                  ),
+                  const SizedBox(height: 12),
+                  SinFrequencyChart(
+                    interval: provider.number_of_days,
+                    sinFrequencies: provider.sinStatistics,
+                  ),
+                  _StatCard(
+                    totalCases: provider.sinStatistics.fold(
+                        0, (previousValue, element) => previousValue + element),
+                    numberOfDays: provider.number_of_days.days,
+                    daysAgo: provider.getLastOccurrenceDaysAgo(),
+                  ),
+                ],
+              ),
             ),
           ),
         ],
@@ -121,79 +130,93 @@ class _Selector extends StatelessWidget {
 }
 
 class _StatCard extends StatelessWidget {
+  final int totalCases;
+  final int numberOfDays;
+  final int daysAgo;
+  const _StatCard({
+    required this.totalCases,
+    required this.numberOfDays,
+    required this.daysAgo,
+  });
   @override
   Widget build(BuildContext context) {
     return AppCard(
       child: Padding(
         padding: EdgeInsets.symmetric(horizontal: 20.0, vertical: 10.0),
-        child: Row(
+        child: Column(
           children: [
-            Expanded(
-              flex: 2,
-              child: Column(
-                mainAxisAlignment: MainAxisAlignment.center,
-                children: [
-                  Text(
-                    'Total cazuri',
-                    style: Theme.of(context).textTheme.bodyMedium,
-                    textAlign: TextAlign.center,
+            Row(
+              children: [
+                Expanded(
+                  child: Column(
+                    mainAxisAlignment: MainAxisAlignment.center,
+                    children: [
+                      Text(
+                        'Total cazuri',
+                        style: Theme.of(context).textTheme.bodyMedium,
+                        textAlign: TextAlign.center,
+                      ),
+                      const SizedBox(height: 6),
+                      Text(
+                        totalCases.toString(),
+                        style: Theme.of(context).textTheme.titleLarge,
+                      ),
+                    ],
                   ),
-                  const SizedBox(height: 6),
-                  Text(
-                    '18',
-                    style: Theme.of(context).textTheme.titleLarge,
+                ),
+                SizedBox(
+                  height: 48, // ⭐ IMPORTANT
+                  child: VerticalDivider(
+                    color: Theme.of(context).dividerColor,
                   ),
-                ],
-              ),
+                ),
+                Expanded(
+                  child: Column(
+                    mainAxisAlignment: MainAxisAlignment.center,
+                    children: [
+                      Text(
+                        'Media zilnică',
+                        style: Theme.of(context).textTheme.bodyMedium,
+                        textAlign: TextAlign.center,
+                      ),
+                      const SizedBox(height: 6),
+                      Text(
+                        (totalCases / numberOfDays).toStringAsFixed(2),
+                        style: Theme.of(context).textTheme.titleLarge,
+                      ),
+                    ],
+                  ),
+                ),
+                // SizedBox(
+                //   height: 48,
+                //   // ⭐ IMPORTANT
+                //   child: VerticalDivider(
+                //     color: Theme.of(context).dividerColor,
+                //   ),
+                // ),
+              ],
             ),
-            SizedBox(
-              height: 48, // ⭐ IMPORTANT
-              child: VerticalDivider(
-                color: Theme.of(context).dividerColor,
-              ),
+            Divider(
+              color: Theme.of(context).dividerColor,
             ),
-            Expanded(
-              flex: 1,
-              child: Column(
-                mainAxisAlignment: MainAxisAlignment.center,
-                children: [
-                  Text(
-                    'Media\nzilnică',
-                    style: Theme.of(context).textTheme.bodyMedium,
-                    textAlign: TextAlign.center,
-                  ),
-                  const SizedBox(height: 6),
-                  Text(
-                    '0.6',
-                    style: Theme.of(context).textTheme.titleLarge,
-                  ),
-                ],
-              ),
-            ),
-            SizedBox(
-              height: 48,
-              // ⭐ IMPORTANT
-              child: VerticalDivider(
-                color: Theme.of(context).dividerColor,
-              ),
-            ),
-            Expanded(
-              flex: 2,
-              child: Column(
-                mainAxisAlignment: MainAxisAlignment.center,
-                children: [
-                  Text(
-                    'Ultima dată',
-                    style: Theme.of(context).textTheme.bodyMedium,
-                    textAlign: TextAlign.center,
-                  ),
-                  const SizedBox(height: 6),
-                  Text(
-                    '12.01.2024',
-                    style: Theme.of(context).textTheme.titleLarge,
-                  ),
-                ],
-              ),
+            Column(
+              mainAxisAlignment: MainAxisAlignment.center,
+              children: [
+                Text(
+                  'Ultima dată',
+                  style: Theme.of(context).textTheme.bodyMedium,
+                  textAlign: TextAlign.center,
+                ),
+                const SizedBox(height: 6),
+                Text(
+                  DateTime.now()
+                      .subtract(Duration(days: daysAgo))
+                      .toLocal()
+                      .toString()
+                      .split(' ')[0],
+                  style: Theme.of(context).textTheme.titleLarge,
+                ),
+              ],
             ),
           ],
         ),

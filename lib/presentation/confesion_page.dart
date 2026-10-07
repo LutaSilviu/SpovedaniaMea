@@ -1,7 +1,11 @@
 import 'package:flutter/material.dart';
 import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 import 'package:health_example/components/primary_button.dart';
+import 'package:health_example/models/sin.dart';
+import 'package:health_example/providers/confession_provider.dart';
 import 'package:health_example/theme/app_colors.dart';
+import 'package:k_chart_plus/k_chart_plus.dart';
+import 'package:provider/provider.dart';
 
 class ConfessionPage extends StatelessWidget {
   const ConfessionPage({super.key});
@@ -21,21 +25,56 @@ class ConfessionPage extends StatelessWidget {
             ),
             SizedBox(height: 16),
             Expanded(
-                child: ListView.builder(
-              itemCount: 10,
-              itemBuilder: (context, index) {
-                return ListTile(
-                  leading: Icon(Icons.check_box_outline_blank),
-                  title: Text(
-                    'Păcat ${index + 1}',
-                    style: Theme.of(context)
-                        .textTheme
-                        .bodyLarge!
-                        .copyWith(color: AppColors.textSecondary),
-                  ),
-                );
-              },
-            )),
+              child: Consumer<ConfessionProvider>(
+                builder: (context, provider, child) {
+                  List<Sin> sinsToConfess = provider.sinsToConfess;
+                  if (sinsToConfess.isEmpty) {
+                    return Center(
+                      child: Column(
+                        mainAxisAlignment: MainAxisAlignment.center,
+                        children: [
+                          Text(
+                            'Nu ai păcate de mărturisit. Felicitări!',
+                            style: Theme.of(context)
+                                .textTheme
+                                .bodyLarge!
+                                .copyWith(color: AppColors.textSecondary),
+                          ),
+                          IconButton(
+                            onPressed: () async {
+                              await context
+                                  .read<ConfessionProvider>()
+                                  .fetchSinsToConfess();
+                            },
+                            iconSize: 40,
+                            icon: Icon(Icons.refresh),
+                          ),
+                        ],
+                      ),
+                    );
+                  }
+                  return RefreshIndicator(
+                    onRefresh: () async {
+                      await context
+                          .read<ConfessionProvider>()
+                          .fetchSinsToConfess();
+                    },
+                    child: ListView.builder(
+                      physics: const AlwaysScrollableScrollPhysics(),
+                      itemCount: sinsToConfess.length,
+                      itemBuilder: (context, index) {
+                        return ListTile(
+                          title: Text(
+                            '${sinsToConfess[index].name}',
+                            style: Theme.of(context).textTheme.bodyLarge!,
+                          ),
+                        );
+                      },
+                    ),
+                  );
+                },
+              ),
+            ),
             SizedBox(height: 20),
             Text(
               '”Toate acestea și mai multe am făcut, de care îmi pare rău și mă hotărăsc' +
@@ -50,7 +89,9 @@ class ConfessionPage extends StatelessWidget {
             SizedBox(height: 16),
             PrimaryButton(
               text: "Am fost la spovedanie",
-              onPressed: () {},
+              onPressed: () async {
+                await context.read<ConfessionProvider>().confessSins();
+              },
               icon: FontAwesomeIcons.church,
             ),
             SizedBox(height: 16),

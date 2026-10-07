@@ -4,15 +4,25 @@ import 'package:health_example/consts/enums.dart';
 
 class SinFrequencyChart extends StatelessWidget {
   final StatsInterval interval;
+  final List<int> sinFrequencies;
 
   const SinFrequencyChart({
     super.key,
     required this.interval,
+    required this.sinFrequencies,
   });
+
+  List<FlSpot> generateSpots() {
+    List<FlSpot> spots = [];
+    for (int i = 0; i < sinFrequencies.length; i++) {
+      spots.add(FlSpot(i.toDouble() + 1, sinFrequencies[i].toDouble()));
+    }
+    return spots;
+  }
 
   @override
   Widget build(BuildContext context) {
-    final spots = generateSpots(days: interval.days);
+    final spots = generateSpots();
 
     return SizedBox(
       height: 300,
@@ -85,10 +95,12 @@ class SinFrequencyChart extends StatelessWidget {
                   if (interval.days == 30 && value % 5 != 0) {
                     return const SizedBox.shrink();
                   }
+                  DateTime date = DateTime.now().subtract(
+                      Duration(days: (interval.days - value.toInt())));
                   return Padding(
                     padding: const EdgeInsets.only(top: 8),
                     child: Text(
-                      value.toInt().toString(),
+                      '${date.day}/${date.month}',
                       style: Theme.of(context).textTheme.bodySmall,
                     ),
                   );
@@ -113,18 +125,4 @@ class SinFrequencyChart extends StatelessWidget {
       ),
     );
   }
-}
-
-List<FlSpot> generateSpots({
-  required int days,
-}) {
-  final List<FlSpot> spots = [];
-
-  for (int i = 1; i < days + 1; i++) {
-    // MOCK: valori crescătoare + variație
-    final y = (i % 5 + 1).toDouble();
-    spots.add(FlSpot(i.toDouble(), y));
-  }
-
-  return spots;
 }

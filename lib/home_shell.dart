@@ -3,6 +3,7 @@ import 'package:health_example/components/app_drawer.dart';
 import 'package:health_example/consts/app_consts.dart';
 import 'package:health_example/presentation/calendar_page.dart';
 import 'package:health_example/presentation/confesion_page.dart';
+import 'package:health_example/presentation/confession_history_calendar_page.dart';
 import 'package:health_example/presentation/home_page.dart';
 import 'package:health_example/presentation/statistics_page.dart';
 import 'package:health_example/theme/app_colors.dart';
@@ -38,6 +39,19 @@ class _HomeShellState extends State<HomeShell> {
         },
         titleTextStyle: Theme.of(context).textTheme.headlineSmall,
         shape: Theme.of(context).appBarTheme.shape,
+        actions: [
+          if (_currentIndex == 2)
+            IconButton(
+              icon: const Icon(Icons.history_edu),
+              onPressed: () async {
+                await Navigator.of(context).push(
+                  MaterialPageRoute(
+                    builder: (_) => const ConfessionHistoryCalendarPage(),
+                  ),
+                );
+              },
+            ),
+        ],
       ),
       drawer: const AppDrawer(),
       body: _pages[_currentIndex],

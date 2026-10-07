@@ -1,9 +1,33 @@
 import 'package:flutter/material.dart';
 import 'package:health_example/consts/app_consts.dart';
+import 'package:health_example/presentation/prayer_library_page.dart';
 import 'package:health_example/presentation/sin_library_page.dart';
 
 class AppDrawer extends StatelessWidget {
   const AppDrawer({super.key});
+
+  Route<void> _buildSlideRightRoute(Widget page) {
+    return PageRouteBuilder<void>(
+      pageBuilder: (_, animation, __) => page,
+      transitionDuration: const Duration(milliseconds: 280),
+      reverseTransitionDuration: const Duration(milliseconds: 220),
+      transitionsBuilder: (_, animation, __, child) {
+        final curved = CurvedAnimation(
+          parent: animation,
+          curve: Curves.easeOutCubic,
+          reverseCurve: Curves.easeInCubic,
+        );
+
+        return SlideTransition(
+          position: Tween<Offset>(
+            begin: const Offset(1, 0),
+            end: Offset.zero,
+          ).animate(curved),
+          child: child,
+        );
+      },
+    );
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -45,6 +69,17 @@ class AppDrawer extends StatelessWidget {
                   MaterialPageRoute(
                     builder: (context) => const SinLibraryPage(),
                   ),
+                );
+              },
+            ),
+
+            _DrawerItem(
+              icon: Icons.menu_book_outlined,
+              title: 'Carte de rugaciuni',
+              onTap: () {
+                Navigator.pop(context);
+                Navigator.of(context).push(
+                  _buildSlideRightRoute(const PrayerLibraryPage()),
                 );
               },
             ),
