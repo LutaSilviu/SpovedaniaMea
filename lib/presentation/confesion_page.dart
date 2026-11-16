@@ -4,7 +4,6 @@ import 'package:health_example/components/primary_button.dart';
 import 'package:health_example/models/sin.dart';
 import 'package:health_example/providers/confession_provider.dart';
 import 'package:health_example/theme/app_colors.dart';
-import 'package:k_chart_plus/k_chart_plus.dart';
 import 'package:provider/provider.dart';
 
 class ConfessionPage extends StatelessWidget {

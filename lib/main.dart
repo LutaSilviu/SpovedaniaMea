@@ -22,9 +22,9 @@ void main() async {
   Hive.registerAdapter(DailySinAdapter());
   Hive.registerAdapter(ConfessionAdapter());
 
-  final sinBox = await Hive.openBox<Sin>('sin_box');
-  final dailySinBox = await Hive.openBox<DailySin>('daily_sins_box');
-  final confessionBox = await Hive.openBox<Confession>('confessions_box');
+  await Hive.openBox<Sin>('sin_box');
+  await Hive.openBox<DailySin>('daily_sins_box');
+  await Hive.openBox<Confession>('confessions_box');
 
   final sinsService = SinService();
   final confessionService = ConfessionService();

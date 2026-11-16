@@ -3,7 +3,6 @@ import 'package:health_example/models/confession.dart';
 import 'package:health_example/models/sin.dart';
 import 'package:health_example/components/app_card.dart';
 import 'package:health_example/theme/app_colors.dart';
-import 'package:hive/hive.dart';
 import 'package:hive_flutter/hive_flutter.dart';
 import 'package:table_calendar/table_calendar.dart';
 

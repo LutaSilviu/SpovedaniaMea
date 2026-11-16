@@ -47,9 +47,9 @@ class CalendarPage extends StatelessWidget {
               children: [
                 CustomCalendar(
                   onDaySelected: (selectedDay) async {
-                    await context.read<SinCalendarProvider>()
-                      ..setSelectedDate(selectedDay)
-                      ..getDailySinsForDate();
+                    final provider = context.read<SinCalendarProvider>();
+                    provider.setSelectedDate(selectedDay);
+                    await provider.getDailySinsForDate();
                   },
                 ),
                 Divider(thickness: 0.5),
